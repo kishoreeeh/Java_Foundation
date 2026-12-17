@@ -49,7 +49,13 @@ public class Task5 {
 }
 
 
+/*
 output
 Greedy for 387: [200, 100, 50, 20, 10, 5, 2]
 Greedy fails on {1,3,4} for 6: [4, 1, 1]
 DP optimal on {1,3,4} for 6  : [3, 3]
+
+we want to make change for an amount using the fewest coins possible
+greedy works for standard coins by picking the largest coin first but fails on custom sets
+so i used dynamic programming to check smaller subproblems and always find the optimal coins
+*/

@@ -62,6 +62,7 @@ public class Task4 {
 }
 
 
+/*
 output
 Manual-Review Queue (FIFO):
   Reviewed TXN-1001
@@ -70,3 +71,8 @@ Manual-Review Queue (FIFO):
 Reverse Last Adjustment (LIFO):
   Reversed: ADJ-3: -$10 Correction
   Reversed: ADJ-2: +$120 Credit
+
+manual transaction reviews must happen in arrival order while adjustments undo the latest change
+so i built a fifo review queue using a circular array and a lifo adjustment stack
+queue processes the earliest transaction first and stack reverses the most recent adjustment
+*/

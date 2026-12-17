@@ -58,7 +58,13 @@ public class Task1 {
 }
 
 
+/*
 output
 20,000 Patient Records | 1,000 Look-ups:
 Linear Search Time: 22 ms
 Binary Search Time: 0 ms
+
+we need to look up patient records fast across 20000 sorted ids
+so i ran 1000 lookups using linear search and binary search to compare speed
+binary search finishes almost instantly because it halves the search space each step
+*/

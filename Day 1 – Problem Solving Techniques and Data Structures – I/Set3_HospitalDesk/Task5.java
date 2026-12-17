@@ -85,7 +85,13 @@ public class Task5 {
 }
 
 
+/*
 output
 Greedy (Earliest Start)   : 2 appointments
 Greedy (Shortest Duration): 3 appointments
 Dynamic Programming       : 5 appointments
+
+we want to fit the maximum number of non overlapping appointments into a doctor schedule
+greedy choices like earliest start or shortest slot can block better combinations later
+dynamic programming sorts by end time and picks the best non overlapping count overall
+*/

@@ -28,5 +28,11 @@ public class Task3 {
 }
 
 
+/*
 output
 Duplicate posting -> A101, AMAZON, $500.0 (45s apart)
+
+we need to flag duplicate postings happening within 60 seconds for the same account and merchant
+so i stored previous timestamps in a hashmap keyed by account amount and merchant
+whenever a new transaction matches within 60 seconds of an earlier one it prints an alert
+*/

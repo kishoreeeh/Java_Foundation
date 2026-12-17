@@ -4,6 +4,10 @@ Best Case    -> Linear: 1 cmps | Binary: 1 cmps
 Average Case -> Linear: 49799 cmps | Binary: 15 cmps
 Worst Case   -> Linear: 100000 cmps | Binary: 16 cmps
 
+we want to measure how many comparisons linear search and binary search take on 100000 ids
+linear search checks one by one up to 100000 times in the worst case
+binary search jumps to the middle each time and finishes in at most 16 comparisons
+
 === Set2_RetailBanking - Task 2 ===
 Stable Statement Sort (Insertion Sort):
 Time 830 | Seq #3 | GROCERY | $80.0
@@ -12,8 +16,16 @@ Time 1015 | Seq #2 | ATM_WITHDRAW | $200.0
 Time 1015 | Seq #4 | ATM_FEE | $5.0
 Notice Seq #1 -> #2 -> #4 order is preserved at Time 1015.
 
+bank transactions at the exact same timestamp must keep their original sequence order
+so i used stable sorting algorithms like insertion sort and merge sort
+both keep equal timestamp items in the same order without mixing up sequence numbers
+
 === Set2_RetailBanking - Task 3 ===
 Duplicate posting -> A101, AMAZON, $500.0 (45s apart)
+
+we need to flag duplicate postings happening within 60 seconds for the same account and merchant
+so i stored previous timestamps in a hashmap keyed by account amount and merchant
+whenever a new transaction matches within 60 seconds of an earlier one it prints an alert
 
 === Set2_RetailBanking - Task 4 ===
 Manual-Review Queue (FIFO):
@@ -24,7 +36,16 @@ Reverse Last Adjustment (LIFO):
   Reversed: ADJ-3: -$10 Correction
   Reversed: ADJ-2: +$120 Credit
 
+manual transaction reviews must happen in arrival order while adjustments undo the latest change
+so i built a fifo review queue using a circular array and a lifo adjustment stack
+queue processes the earliest transaction first and stack reverses the most recent adjustment
+
 === Set2_RetailBanking - Task 5 ===
 Brute-Force        -> Min: 10.0, Max: 50009.0, Comparisons: 199998
 Divide & Conquer   -> Min: 10.0, Max: 50009.0, Comparisons: 165534
+
+we want to find both the minimum and maximum transaction amount with fewer comparisons
+brute force compares every element twice against min and max taking almost 2n comparisons
+divide and conquer splits the array into pairs and merges results using fewer comparisons
+
 

@@ -63,6 +63,7 @@ public class Task4 {
 }
 
 
+/*
 output
 Walk-In Token Line (FIFO):
   Called: Token #101 - Aarav
@@ -72,3 +73,8 @@ Recent Patients Viewed (LIFO):
   Viewed: Patient #2099 - Meera
   Viewed: Patient #2045 - Vikram
   Viewed: Patient #2001 - Ananya
+
+walk in patients must be called in token order while doctors review recent files in reverse
+so i built a fifo walk in queue for tokens and a lifo stack for recently viewed patients
+the queue calls token 101 first and the stack shows the last viewed patient first
+*/

@@ -2,7 +2,11 @@
 Loaded orders: 50000
 Sample lookup ID 125000 -> C384, $1610.0 at 10:03
 1,000 lookups Linear Search time: 25 ms
-1,000 lookups Binary Search time: 0 ms
+1,000 lookups Binary Search time: 2 ms
+
+we need to load 50000 orders from csv and find an order id quickly
+so i compared linear search which checks every element with binary search on sorted ids
+binary search cuts the range in half each step and finishes 1000 lookups much faster
 
 === Set1_RetailOrderDesk - Task 2 ===
 Initial: [450.0, 120.0, 980.0, 310.0, 760.0, 200.0]
@@ -11,9 +15,13 @@ Pass 2: [980.0, 760.0, 450.0, 310.0, 120.0, 200.0]
 Pass 3: [980.0, 760.0, 450.0, 310.0, 120.0, 200.0]
 
 10,000 Records Benchmark (Descending):
-Selection Sort O(n^2)   : 120 ms
+Selection Sort O(n^2)   : 102 ms
 Merge Sort O(n log n)   : 5 ms
-Built-in Arrays.sort    : 21 ms
+Built-in Arrays.sort    : 13 ms
+
+we need to sort order amounts from highest to lowest and compare sorting speeds
+so i implemented selection sort and merge sort and ran both on 10000 records
+selection sort takes quadratic time while merge sort runs much faster in n log n time
 
 === Set1_RetailOrderDesk - Task 3 ===
 Checking duplicate orders (same customer, amount, minute):
@@ -21,14 +29,27 @@ Duplicate found -> O103 (C1, $500.0 at 10:15)
 Time Complexity : O(n)
 Space Complexity: O(n)
 
+we need to catch duplicate orders with the same customer amount and minute
+so i combined those three fields into one key and stored each key in a hashset
+if add returns false the key already exists so we report the duplicate in linear time
+
 === Set1_RetailOrderDesk - Task 4 ===
 Custom Stack Undo: Edit 2: Quantity 1 -> 2
 Built-in Stack Undo: Edit 2: Quantity 1 -> 2
 Custom Queue Dispatch: Order 101
 Built-in Queue Dispatch: Order 101
 
+we need undo for order edits and first come first serve dispatch for orders
+so i built a custom stack for last in first out undo and a circular queue for dispatch
+then i compared both with built in java stack and linked list queue to show identical results
+
 === Set1_RetailOrderDesk - Task 5 ===
 Greedy for 387: [200, 100, 50, 20, 10, 5, 2]
 Greedy fails on {1,3,4} for 6: [4, 1, 1]
 DP optimal on {1,3,4} for 6  : [3, 3]
+
+we want to make change for an amount using the fewest coins possible
+greedy works for standard coins by picking the largest coin first but fails on custom sets
+so i used dynamic programming to check smaller subproblems and always find the optimal coins
+
 

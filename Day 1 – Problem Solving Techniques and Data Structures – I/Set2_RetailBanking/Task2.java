@@ -81,6 +81,7 @@ public class Task2 {
 }
 
 
+/*
 output
 Stable Statement Sort (Insertion Sort):
 Time 830 | Seq #3 | GROCERY | $80.0
@@ -88,3 +89,8 @@ Time 1015 | Seq #1 | SALARY_CREDIT | $3000.0
 Time 1015 | Seq #2 | ATM_WITHDRAW | $200.0
 Time 1015 | Seq #4 | ATM_FEE | $5.0
 Notice Seq #1 -> #2 -> #4 order is preserved at Time 1015.
+
+bank transactions at the exact same timestamp must keep their original sequence order
+so i used stable sorting algorithms like insertion sort and merge sort
+both keep equal timestamp items in the same order without mixing up sequence numbers
+*/

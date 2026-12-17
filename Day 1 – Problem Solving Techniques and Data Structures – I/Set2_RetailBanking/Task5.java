@@ -47,6 +47,12 @@ public class Task5 {
 }
 
 
+/*
 output
 Brute-Force        -> Min: 10.0, Max: 50009.0, Comparisons: 199998
 Divide & Conquer   -> Min: 10.0, Max: 50009.0, Comparisons: 165534
+
+we want to find both the minimum and maximum transaction amount with fewer comparisons
+brute force compares every element twice against min and max taking almost 2n comparisons
+divide and conquer splits the array into pairs and merges results using fewer comparisons
+*/

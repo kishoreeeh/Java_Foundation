@@ -67,8 +67,14 @@ public class Task1 {
 }
 
 
+/*
 output
 100,000 Sorted Transaction IDs:
 Best Case    -> Linear: 1 cmps | Binary: 1 cmps
 Average Case -> Linear: 49799 cmps | Binary: 15 cmps
 Worst Case   -> Linear: 100000 cmps | Binary: 16 cmps
+
+we want to measure how many comparisons linear search and binary search take on 100000 ids
+linear search checks one by one up to 100000 times in the worst case
+binary search jumps to the middle each time and finishes in at most 16 comparisons
+*/

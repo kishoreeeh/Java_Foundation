@@ -65,8 +65,14 @@ public class Task4 {
 }
 
 
+/*
 output
 Custom Stack Undo: Edit 2: Quantity 1 -> 2
 Built-in Stack Undo: Edit 2: Quantity 1 -> 2
 Custom Queue Dispatch: Order 101
 Built-in Queue Dispatch: Order 101
+
+we need undo for order edits and first come first serve dispatch for orders
+so i built a custom stack for last in first out undo and a circular queue for dispatch
+then i compared both with built in java stack and linked list queue to show identical results
+*/

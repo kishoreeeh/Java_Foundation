@@ -48,7 +48,13 @@ public class Task3 {
 }
 
 
+/*
 output
 Double-booked conflicts: 2598 (List scan: 2598)
 HashSet O(n) time  : 33 ms
 List Scan O(n^2)   : 734 ms
+
+we need to detect double booked patient slots across 10000 appointments
+scanning an arraylist for every entry takes quadratic time and runs slowly
+using a hashset checks each booking in constant time and finds all conflicts much faster
+*/

@@ -119,6 +119,7 @@ public class Task2 {
 }
 
 
+/*
 output
 Sample Trace (Selection Sort):
 Initial: [(U3, T930), (U1, T945), (U2, T915), (U1, T910), (U4, T900)]
@@ -129,3 +130,8 @@ Pass 3: [(U1, T910), (U1, T945), (U2, T915), (U3, T930), (U4, T900)]
 5,000 Appointments Benchmark:
 Selection Sort -> Swaps: 4994 | Time: 102 ms
 Quick Sort     -> Swaps: 39249 | Time: 4 ms
+
+we need to sort patient appointments by urgency first and arrival time second
+so i traced selection sort passes on a small sample and benchmarked against quick sort
+quick sort finishes sorting 5000 appointments in a few milliseconds compared to selection sort
+*/

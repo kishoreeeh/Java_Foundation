@@ -93,6 +93,7 @@ public class Task2 {
 }
 
 
+/*
 output
 Initial: [450.0, 120.0, 980.0, 310.0, 760.0, 200.0]
 Pass 1: [980.0, 120.0, 450.0, 310.0, 760.0, 200.0]
@@ -103,3 +104,8 @@ Pass 3: [980.0, 760.0, 450.0, 310.0, 120.0, 200.0]
 Selection Sort O(n^2)   : 120 ms
 Merge Sort O(n log n)   : 5 ms
 Built-in Arrays.sort    : 21 ms
+
+we need to sort order amounts from highest to lowest and compare sorting speeds
+so i implemented selection sort and merge sort and ran both on 10000 records
+selection sort takes quadratic time while merge sort runs much faster in n log n time
+*/

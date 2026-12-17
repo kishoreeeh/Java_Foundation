@@ -96,8 +96,14 @@ public class Task1 {
 }
 
 
+/*
 output
 Loaded orders: 50000
 Sample lookup ID 125000 -> C384, $1610.0 at 10:03
 1,000 lookups Linear Search time: 25 ms
 1,000 lookups Binary Search time: 0 ms
+
+we need to load 50000 orders from csv and find an order id quickly
+so i compared linear search which checks every element with binary search on sorted ids
+binary search cuts the range in half each step and finishes 1000 lookups much faster
+*/

@@ -24,8 +24,14 @@ public class Task3 {
 }
 
 
+/*
 output
 Checking duplicate orders (same customer, amount, minute):
 Duplicate found -> O103 (C1, $500.0 at 10:15)
 Time Complexity : O(n)
 Space Complexity: O(n)
+
+we need to catch duplicate orders with the same customer amount and minute
+so i combined those three fields into one key and stored each key in a hashset
+if add returns false the key already exists so we report the duplicate in linear time
+*/
