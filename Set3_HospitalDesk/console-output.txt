@@ -1,0 +1,36 @@
+﻿=== Set3_HospitalDesk - Task 1 ===
+20,000 Patient Records | 1,000 Look-ups:
+Linear Search Time: 22 ms
+Binary Search Time: 0 ms
+
+=== Set3_HospitalDesk - Task 2 ===
+Sample Trace (Selection Sort):
+Initial: [(U3, T930), (U1, T945), (U2, T915), (U1, T910), (U4, T900)]
+Pass 1: [(U1, T910), (U1, T945), (U2, T915), (U3, T930), (U4, T900)]
+Pass 2: [(U1, T910), (U1, T945), (U2, T915), (U3, T930), (U4, T900)]
+Pass 3: [(U1, T910), (U1, T945), (U2, T915), (U3, T930), (U4, T900)]
+
+5,000 Appointments Benchmark:
+Selection Sort -> Swaps: 4994 | Time: 102 ms
+Quick Sort     -> Swaps: 39249 | Time: 4 ms
+
+=== Set3_HospitalDesk - Task 3 ===
+Double-booked conflicts: 2598 (List scan: 2598)
+HashSet O(n) time  : 33 ms
+List Scan O(n^2)   : 734 ms
+
+=== Set3_HospitalDesk - Task 4 ===
+Walk-In Token Line (FIFO):
+  Called: Token #101 - Aarav
+  Called: Token #102 - Priya
+  Called: Token #103 - Rohan
+Recent Patients Viewed (LIFO):
+  Viewed: Patient #2099 - Meera
+  Viewed: Patient #2045 - Vikram
+  Viewed: Patient #2001 - Ananya
+
+=== Set3_HospitalDesk - Task 5 ===
+Greedy (Earliest Start)   : 2 appointments
+Greedy (Shortest Duration): 3 appointments
+Dynamic Programming       : 5 appointments
+

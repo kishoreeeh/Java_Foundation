@@ -1,0 +1,30 @@
+﻿=== Set2_RetailBanking - Task 1 ===
+100,000 Sorted Transaction IDs:
+Best Case    -> Linear: 1 cmps | Binary: 1 cmps
+Average Case -> Linear: 49799 cmps | Binary: 15 cmps
+Worst Case   -> Linear: 100000 cmps | Binary: 16 cmps
+
+=== Set2_RetailBanking - Task 2 ===
+Stable Statement Sort (Insertion Sort):
+Time 830 | Seq #3 | GROCERY | $80.0
+Time 1015 | Seq #1 | SALARY_CREDIT | $3000.0
+Time 1015 | Seq #2 | ATM_WITHDRAW | $200.0
+Time 1015 | Seq #4 | ATM_FEE | $5.0
+Notice Seq #1 -> #2 -> #4 order is preserved at Time 1015.
+
+=== Set2_RetailBanking - Task 3 ===
+Duplicate posting -> A101, AMAZON, $500.0 (45s apart)
+
+=== Set2_RetailBanking - Task 4 ===
+Manual-Review Queue (FIFO):
+  Reviewed TXN-1001
+  Reviewed TXN-1002
+  Reviewed TXN-1003
+Reverse Last Adjustment (LIFO):
+  Reversed: ADJ-3: -$10 Correction
+  Reversed: ADJ-2: +$120 Credit
+
+=== Set2_RetailBanking - Task 5 ===
+Brute-Force        -> Min: 10.0, Max: 50009.0, Comparisons: 199998
+Divide & Conquer   -> Min: 10.0, Max: 50009.0, Comparisons: 165534
+
