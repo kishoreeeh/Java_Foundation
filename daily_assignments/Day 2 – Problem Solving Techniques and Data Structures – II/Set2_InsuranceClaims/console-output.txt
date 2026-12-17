@@ -1,0 +1,69 @@
+﻿=== Set2_InsuranceClaims - Task 1 ===
+Test Empty Tree -> search(1001): false, inorder: []
+Duplicate skipped during insert: 1035
+
+Search 1065: Found
+Search 9999: Not Found
+Preorder  (Root, Left, Right): [1050, 1020, 1010, 1035, 1080, 1065, 1095]
+Inorder   (Left, Root, Right): [1010, 1020, 1035, 1050, 1065, 1080, 1095]
+Postorder (Left, Right, Root): [1010, 1035, 1020, 1065, 1095, 1080, 1050]
+
+Sorted Order Explanation: Inorder traversal visits Left (smaller) -> Root -> Right (larger),
+so it always returns Claim IDs in ascending sorted order.
+
+we need to store search and sort insurance claim ids efficiently
+so i built a binary search tree that skips duplicates and searches fast
+inorder traversal visits left then root then right which gives claim ids in sorted order
+
+=== Set2_InsuranceClaims - Task 2 ===
+Test 1 (Empty list): []
+
+Test 2 (Exact & Near-Duplicates):
+  ALERT -> CLM-03 duplicates CLM-01 (key: POL-1001|2026-04-10)
+  ALERT -> CLM-04 duplicates CLM-02 (key: POL-1002|2026-04-11)
+  ALERT -> CLM-05 duplicates CLM-01 (key: POL-1001|2026-04-10)
+
+Collision Handling Explanation:
+  Java HashMap hashes keys into buckets. If two different keys map to the same
+  bucket (collision), HashMap stores them in a linked list inside that bucket
+  (and converts the chain to a Red-Black tree if > 8 entries), using equals() to match.
+
+duplicate claims often differ only in extra spaces or uppercase and lowercase letters
+so i removed spaces and converted policy number and date to uppercase before hashing
+hashmap catches these duplicates quickly and handles collisions using bucket chains and trees
+
+=== Set2_InsuranceClaims - Task 3 ===
+Test 1 (Empty graph) -> path: [], hasLoop: false
+
+Test 2 (Normal Workflow):
+  Shortest path Registration -> Settlement (BFS): [Registration, FastTrackApproval, Settlement]
+  Unreachable Settlement -> Registration (BFS)  : []
+  Loop detected (DFS)? false
+
+Test 3 (Workflow with Loop):
+  Loop detected (DFS)? true
+
+claim approval stages move from one step to another so i used a directed graph
+bfs finds the shortest path with the fewest stages from registration to settlement
+dfs checks if any stage points back to an earlier stage and creates a loop
+
+=== Set2_InsuranceClaims - Task 4 ===
+Test 1 (Empty) -> Empty input, longest run = 0 days
+Test 2 (All <= 100) -> No day exceeded 100 claims (longest run = 0 days)
+Test 3 (Regional storm spike) -> Longest run = 4 consecutive days (Day 5 to Day 8)
+Test 4 (Duplicate/tied runs, first max kept) -> Longest run = 2 consecutive days (Day 1 to Day 2)
+
+we need to find the longest streak of days where claims crossed 100
+so i used a sliding window that expands each day claims are above 100
+when a day has 100 or fewer claims the window resets and starts counting again
+
+=== Set2_InsuranceClaims - Task 5 ===
+Test 1 (Both empty)      : []
+Test 2 (One empty)       : [201, 205, 210]
+Test 3 (With duplicates) : [101, 102, 105, 105, 110, 115, 120, 120, 135, 140]
+
+both regional office claim lists are already sorted in ascending order
+so i used two pointers to compare one element from each list at a time
+the smaller id gets copied first which merges both lists without sorting again
+
+

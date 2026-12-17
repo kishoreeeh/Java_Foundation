@@ -1,0 +1,64 @@
+﻿=== Set1_EcommerceCatalogue - Task 1 ===
+Inserted 15 categories into BST.
+Search 'Cameras' : Found
+Search 'Jewelry' : Not Found
+
+Inorder   (A-Z sorted): [Apparel, Beauty, Books, Cameras, Electronics, Footwear, Furniture, Gaming, Garden, Grocery, Home, Kitchen, Sports, Toys, Watches]
+Preorder  (Root first): [Home, Electronics, Books, Apparel, Beauty, Cameras, Furniture, Footwear, Garden, Gaming, Grocery, Toys, Sports, Kitchen, Watches]
+Postorder (Root last) : [Beauty, Apparel, Cameras, Books, Footwear, Gaming, Grocery, Garden, Furniture, Electronics, Kitchen, Sports, Watches, Toys, Home]
+
+we need fast category search and alphabetical listing so i used a binary search tree
+the insert method places smaller names on the left and larger names on the right
+then i ran inorder preorder and postorder traversals to print all 15 categories
+
+=== Set1_EcommerceCatalogue - Task 2 ===
+=== Part 1: Small Hash Table Collision Demo (capacity = 8) ===
+SKU-100 hashes to bucket 7
+SKU-108 hashes to bucket 7
+Collision bucket 7 chain: [SKU-108 -> USB-C Hub ($40)] -> [SKU-100 -> Wireless Mouse ($25)]
+Lookup SKU-100: Wireless Mouse ($25)
+Lookup SKU-108: USB-C Hub ($40)
+
+=== Part 2: 100,000 SKU Look-up Comparison ===
+Custom Chaining HashTable (100000 hits): 47.5731 ms
+Built-in Java HashMap     (100000 hits): 42.3336 ms
+
+we need instant sku lookup so i built a small hash table using linked list chaining
+when two skus land in the same bucket they chain together so no data is lost
+then i tested 100000 skus and saw built in hashmap is faster than the custom table
+
+=== Set1_EcommerceCatalogue - Task 3 ===
+=== Case 1: Normal Microservice Dependencies ===
+Circular dependency detected (DFS)? false
+Valid deployment order (BFS)      : [database, auth, payment, inventory, pricing, cart, checkout, notification]
+
+=== Case 2: Broken Graph with Circular Dependency ===
+Circular dependency detected (DFS)? true
+Deployment order result (BFS)     : BLOCKED (cycle prevents valid order)
+
+microservices depend on each other so i modeled them as a directed graph
+i used bfs topological sort to print a valid deployment order step by step
+i also used dfs to detect if any circular dependency loop blocks deployment
+
+=== Set1_EcommerceCatalogue - Task 4 ===
+Total minutes analyzed : 1440
+Sliding window size    : 180 minutes (3 hours)
+Busiest 3-hour window  : 18:00 to 20:59
+Total requests in peak : 109905
+Average RPM in peak    : 610.58 req/min
+
+we want to find the busiest 3 hour period across 1440 minutes in a day
+so i used a fixed sliding window of 180 minutes that moves one minute at a time
+this finds the highest traffic sum and average in one fast pass without repeating sums
+
+=== Set1_EcommerceCatalogue - Task 5 ===
+Sorted order values: [150, 200, 250, 250, 350, 400, 500, 600, 750, 800, 850]
+Gift-card target   : 1000
+Matching pairs     : [(150, 850), (200, 800), (250, 750), (400, 600)]
+Target 1999 pairs  : []
+
+the order values are already sorted from lowest to highest
+so i put one pointer at the start and one at the end and moved them inward
+whenever both values add up to the gift card amount i saved the pair
+
+

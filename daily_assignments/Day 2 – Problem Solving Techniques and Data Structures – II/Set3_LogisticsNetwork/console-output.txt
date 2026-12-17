@@ -1,0 +1,72 @@
+﻿=== Set3_LogisticsNetwork - Task 1 ===
+Balanced insertion order : [HYD, BOM, MAA, AMD, DEL, JAI, PNQ]
+Balanced BST height      : 2 edges
+Search 'DEL'             : Found
+Search 'GOI'             : Not Found
+Inorder traversal        : [AMD, BOM, DEL, HYD, JAI, MAA, PNQ]
+
+Sorted insertion order   : [AMD, BOM, DEL, HYD, JAI, MAA, PNQ]
+Skewed BST height        : 6 edges (worst case = N - 1)
+Effect of sorted input   : Every new hub is larger than the previous one and goes
+only to the right child, turning the BST into a single chain (O(n) search instead of O(log n)).
+
+we need to store courier hub codes and measure how balanced the tree stays
+so i built a binary search tree with insert search and height calculation
+sorted input pushes every hub to the right child and turns the tree into a straight chain
+
+=== Set3_LogisticsNetwork - Task 2 ===
+ALERT: Parcel TRK-5001 scanned TWICE at hub HYD!
+ALERT: Parcel TRK-5002 scanned TWICE at hub BOM!
+
+=== Parcel Tracking Lookup ===
+TRK-5001 -> Current Hub: MAA, Status: Delivered, History: [DEL (Dispatched), HYD (Arrived at Hub), MAA (Delivered)]
+TRK-5002 -> Current Hub: BLR, Status: Out for Delivery, History: [BOM (In Transit), BLR (Out for Delivery)]
+TRK-9999 -> Not found in system.
+
+we need quick parcel lookup by tracking number so i used a hashmap
+i also kept a set of visited hubs for each parcel to track where it was scanned
+if the same hub appears again in that set the program flags a double scan alert
+
+=== Set3_LogisticsNetwork - Task 3 ===
+=== 10-Hub Network Adjacency List ===
+  DEL -> [JAI, CCU, HYD]
+  JAI -> [DEL, AMD]
+  CCU -> [DEL, HYD]
+  HYD -> [DEL, BOM, BLR, MAA, CCU]
+  AMD -> [JAI, BOM]
+  BOM -> [AMD, PNQ, HYD]
+  PNQ -> [BOM, BLR]
+  BLR -> [PNQ, HYD, COK]
+  MAA -> [HYD, COK]
+  COK -> [BLR, MAA]
+
+Fewest-hops route AMD -> COK (BFS): [AMD, BOM, PNQ, BLR, COK] (4 hops)
+All hubs reachable from Central Depot 'HYD' (DFS, 10 hubs): [HYD, DEL, JAI, AMD, BOM, PNQ, BLR, COK, MAA, CCU]
+
+the 10 courier hubs and direct routes are stored in an adjacency list
+i used bfs to find the route with the fewest hops between two hubs
+i used dfs starting from the central hyd depot to list every reachable hub
+
+=== Set3_LogisticsNetwork - Task 4 ===
+Hourly parcel counts (24h): [45, 32, 28, 25, 30, 55, 110, 185, 240, 290, 310, 280, 260, 295, 360, 410, 390, 350, 275, 210, 165, 120, 85, 60]
+Best 4-hour window        : 14:00 to 18:00
+Parcels in best window    : [360, 410, 390, 350]
+Total parcels in window   : 1510
+Highest 4-hour average    : 377.50 parcels/hour
+
+we have 24 hourly parcel counts and want the peak 4 hour average
+so i used a 4 hour sliding window that adds the incoming hour and drops the oldest hour
+this finds the window with the highest total and average parcels in a single pass
+
+=== Set3_LogisticsNetwork - Task 5 ===
+Route: "DEL -> BOM -> HYD -> bom -> del" -> Palindrome? true
+Route: "BLR | MAA | COK | maa | BLR" -> Palindrome? true
+Route: "HYD - PNQ - AMD" -> Palindrome? false
+Route: "DEL" -> Palindrome? true
+Route: "" -> Palindrome? true
+
+we need to check if a delivery route reads the same forward and backward by hub code
+so i removed separators converted all hub codes to uppercase and stored them in a list
+then i used two pointers from front and back to verify every mirror pair matches
+
+
