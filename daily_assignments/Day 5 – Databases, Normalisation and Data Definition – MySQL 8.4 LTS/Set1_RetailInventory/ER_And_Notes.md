@@ -14,6 +14,8 @@ Original flat table: `(SKU, product_name, category, supplier_name, supplier_phon
 - **Final 3NF Tables:** `categories`, `suppliers`, `products`, `warehouses`, `inventory`.
 
 ## 3. ER Diagram
+![Set 1 ER Diagram](./er_diagram.jpg)
+
 ```mermaid
 erDiagram
     CATEGORIES ||--o{ PRODUCTS : classifies

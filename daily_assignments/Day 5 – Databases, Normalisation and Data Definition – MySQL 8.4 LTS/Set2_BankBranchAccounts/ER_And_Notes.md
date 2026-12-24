@@ -12,6 +12,8 @@ Original sheet: `(customer, address, account_number, account_type, branch, relat
   - `accounts (account_id PK, account_number UK, customer_id FK, branch_id FK, rm_id FK, account_type, balance, opened_date)`
 
 ## 2. ER Diagram
+![Set 2 ER Diagram](./er_diagram.png)
+
 ```mermaid
 erDiagram
     BRANCHES ||--o{ RELATIONSHIP_MANAGERS : employs

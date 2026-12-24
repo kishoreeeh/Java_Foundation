@@ -10,6 +10,8 @@ Original wide sheet: `(patient, address, doctor, department, visit_date, diagnos
 5. **Separate `billing` (`bill_id PK, visit_id FK UK, bill_amount, bill_status`):** Keeps financial settlement (`OPEN`/`PAID`) cleanly decoupled from clinical notes.
 
 ## 2. ER Diagram
+![Set 3 ER Diagram](./er_diagram.png)
+
 ```mermaid
 erDiagram
     DEPARTMENTS ||--o{ DOCTORS : has
