@@ -28,7 +28,7 @@ CREATE TABLE customers (
     customer_name VARCHAR(80) NOT NULL
 ) ENGINE=InnoDB;
 
-CREATE TABLE returns (
+CREATE TABLE product_returns (
     return_id INT AUTO_INCREMENT PRIMARY KEY,
     product_id INT NOT NULL,
     customer_id INT NOT NULL,
@@ -44,7 +44,7 @@ CREATE TABLE refunds (
     refund_id INT AUTO_INCREMENT PRIMARY KEY,
     return_id INT NULL,
     refund_amount DECIMAL(10, 2) NOT NULL,
-    FOREIGN KEY (return_id) REFERENCES returns(return_id)
+    FOREIGN KEY (return_id) REFERENCES product_returns(return_id)
 ) ENGINE=InnoDB;
 
 INSERT INTO stores (store_name, region) VALUES
@@ -66,7 +66,7 @@ INSERT INTO products (product_name, unit_price, units_sold) VALUES
 INSERT INTO customers (customer_name) VALUES
 ('Aarav'), ('Priya'), ('Rohan'), ('Meera');
 
-INSERT INTO returns (product_id, customer_id, store_id, qty_returned, return_reason) VALUES
+INSERT INTO product_returns (product_id, customer_id, store_id, qty_returned, return_reason) VALUES
 (1, 1, 1, 4, 'Defective'),
 (2, 2, 2, 3, 'Wrong Color'),
 (1, 3, 3, 1, 'Damaged'),
@@ -80,7 +80,7 @@ INSERT INTO refunds (return_id, refund_amount) VALUES
 
 /*
 output
-Setup complete: 4 stores, 3 employees, 3 products, 4 customers, 4 returns (return 4 has no refund), 4 refunds (one has return_id = NULL).
+Setup complete: 4 stores, 3 employees, 3 products, 4 customers, 4 product_returns (return 4 has no refund), 4 refunds (one has return_id = NULL).
 
 we created tables for stores employees products customers returns and refunds
 we included a null return id inside refunds so we can demonstrate the not in null pitfall
